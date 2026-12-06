@@ -1,0 +1,13 @@
+# Modelos del cuaderno ScriptModelos/ComentariosSteam.ipynb
+sentiment-analysis-spanish==0.0.25
+scikit-learn==1.9.1
+nltk==3.10.4
+pysentimiento==0.7.3
+# PyTorch: en Windows/Linux sin GPU conviene la versión CPU (más ligera):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+
+# Servicio HTTP
+fastapi==0.165.2
+uvicorn[standard]>=0.30
+numpy>=2.0
