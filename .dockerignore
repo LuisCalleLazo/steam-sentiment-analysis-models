@@ -8,3 +8,6 @@ __pycache__
 tests
 *.md
 docker-compose.yml
+.env
+.env.*
+!.env.example

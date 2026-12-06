@@ -69,7 +69,12 @@ además descarga los recursos de NLTK y el modelo de Hugging Face). Mientras tan
 `"loading"` y `/predict` espera a que terminen. Documentación interactiva: `http://127.0.0.1:8000/docs`.
 
 Variables de entorno opcionales: `MAX_BATCH` (textos por `/predict`, 500), `MAX_TRAINING`
-(textos por entrenamiento, 100.000) y `LOAD_WAIT_SECONDS` (espera máxima de carga, 300).
+(textos por entrenamiento, 100.000) y `LOAD_WAIT_SECONDS` (espera máxima de carga, 300). Con Docker
+Compose se leen del archivo `.env` (plantilla en `.env.example`); ejecutándolo sin Docker se toman de
+las variables de entorno normales.
+
+El servicio **no se conecta a MongoDB**: la API le envía los textos y guarda los resultados. La
+conexión a MongoDB solo se configura en la API.
 
 ## Endpoints
 
