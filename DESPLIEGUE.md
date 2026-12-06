@@ -64,8 +64,9 @@ La API ya trae el código para usar los modelos (sección `ModelService` de su `
 pero por defecto busca el servicio en `http://localhost:8000`, que dentro de su contenedor no existe.
 Hay que indicarle la dirección dentro de la red Docker.
 
-En el repositorio **steam-sentiment-analysis-api**, en `.github/workflows/ci-cd.yml`, agrega una
-línea al `docker run` del paso 4:
+**Ya está hecho en el despliegue automático:** el `docker run` del paso 4 de
+`.github/workflows/ci-cd.yml` en **steam-sentiment-analysis-api** incluye la variable (desde el commit
+`a50d0f4`):
 
 ```bash
 docker run -d -p 5002:8080 \
@@ -78,7 +79,8 @@ docker run -d -p 5002:8080 \
   $IMAGE:latest
 ```
 
-Si la API se levanta a mano, es la misma opción `-e "ModelService__BaseUrl=http://steam-models:8000"`.
+Si la API se levanta a mano (fuera de ese workflow), hay que añadir la misma opción
+`-e "ModelService__BaseUrl=http://steam-models:8000"`.
 
 > La imagen de la API tiene que estar construida con el código que incluye los modelos
 > (`Services/Models/`, `Controllers/ModelsController.cs`). Si no, la API funciona igual pero no
@@ -110,7 +112,7 @@ Las reseñas que ya estaban guardadas se analizan con los tres modelos la próxi
 
 | Síntoma | Causa probable | Solución |
 |---------|----------------|----------|
-| La página dice «Servicio de modelos no disponible» | Falta `ModelService__BaseUrl` en la API, o los contenedores no están en la misma red | Revisa [Conectar la API](#conectar-la-api) y `docker network inspect steam-sentiment` (deben aparecer `steam-api` y `steam-models`) |
+| La página dice «Servicio de modelos no disponible» | El contenedor `steam-models` no está corriendo, la API se levantó sin `ModelService__BaseUrl`, o los contenedores no están en la misma red | Revisa [Conectar la API](#conectar-la-api) y `docker network inspect steam-sentiment` (deben aparecer `steam-api` y `steam-models`) |
 | `/health` dice `"loading"` | Los modelos se están cargando | Espera ~1 minuto |
 | El contenedor se reinicia solo | Falta memoria | `docker logs steam-models`; el servidor necesita 2–3 GB libres |
 | El workflow falla en `deploy` | Faltan los secretos SSH en este repositorio | Crea `SSH_HOST`, `SSH_USER` y `SSH_KEY` (Opción A, paso 1) |
